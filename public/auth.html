@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QMS Authentication</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .auth-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0,123,255,0.3);
+        }
+        
+        button {
+            width: 100%;
+            background: #007bff;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            background: #0056b3;
+        }
+        
+        button:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 4px;
+            display: none;
+        }
+        
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        
+        .error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        
+        .info {
+            background: #cce7ff;
+            border: 1px solid #99d1ff;
+            color: #004085;
+        }
+        
+        .user-info {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .user-info h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .user-detail {
+            margin-bottom: 10px;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+        
+        .logout-btn {
+            background: #dc3545;
+            margin-top: 15px;
+        }
+        
+        .logout-btn:hover {
+            background: #c82333;
+        }
+        
+        .nav-links {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .nav-links a {
+            color: #007bff;
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 8px 16px;
+            border-radius: 4px;
+            border: 1px solid #007bff;
+        }
+        
+        .nav-links a:hover {
+            background: #007bff;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>QMS Authentication System</h1>
+    <p class="subtitle">Quality Management System - User Registration & Login</p>
+    
+    <div class="nav-links">
+        <a href="test-upload.html">Document Management</a>
+        <a href="auth.html">User Authentication</a>
+    </div>
+    
+    <div class="container">
+        <!-- Registration Form -->
+        <div class="auth-card">
+            <h2>🆕 Register New User</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regFirstName">First Name *</label>
+                    <input type="text" id="regFirstName" name="firstName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regLastName">Last Name *</label>
+                    <input type="text" id="regLastName" name="lastName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regEmail">Email Address *</label>
+                    <input type="email" id="regEmail" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regPassword">Password *</label>
+                    <input type="password" id="regPassword" name="password" required minlength="8">
+                    <small style="color: #666;">Minimum 8 characters</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regConfirmPassword">Confirm Password *</label>
+                    <input type="password" id="regConfirmPassword" name="confirmPassword" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regRole">Role *</label>
+                    <select id="regRole" name="role" required>
+                        <option value="">Select role...</option>
+                        <option value="ADMIN">Admin - Full system access</option>
+                        <option value="QUALITY_MANAGER">Quality Manager - Approve documents</option>
+                        <option value="ENGINEER">Engineer - Create/edit documents</option>
+                        <option value="TECHNICIAN">Technician - Execute procedures</option>
+                        <option value="VIEWER">Viewer - Read-only access</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regDepartment">Department</label>
+                    <input type="text" id="regDepartment" name="department" placeholder="e.g., Quality, Engineering, Manufacturing">
+                </div>
+                
+                <div class="form-group">
+                    <label for="regJobTitle">Job Title</label>
+                    <input type="text" id="regJobTitle" name="jobTitle" placeholder="e.g., Quality Engineer, Senior Technician">
+                </div>
+                
+                <button type="submit" id="registerBtn">Register User</button>
+            </form>
+            
+            <div id="registerResult" class="result"></div>
+        </div>
+        
+        <!-- Login Form -->
+        <div class="auth-card">
+            <h2>🔐 User Login</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address *</label>
+                    <input type="email" id="loginEmail" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">Password *</label>
+                    <input type="password" id="loginPassword" name="password" required>
+                </div>
+                
+                <button type="submit" id="loginBtn">Login</button>
+            </form>
+            
+            <div id="loginResult" class="result"></div>
+        </div>
+    </div>
+    
+    <!-- User Info Panel (shown after login) -->
+    <div id="userInfo" class="user-info">
+        <h3>👤 Current User</h3>
+        <div id="userDetails"></div>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>
